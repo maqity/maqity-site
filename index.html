@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqity</title>
+<meta name="description" content="Maqity compares the ingredient lists that brands publish and the prices that shops display.">
+<link rel="canonical" href="https://maqity.com/">
+<meta property="og:title" content="Maqity">
+<meta property="og:description" content="Maqity compares the ingredient lists that brands publish and the prices that shops display.">
+<meta property="og:url" content="https://maqity.com/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Maqity","url":"https://maqity.com/",
+ "email":"contact.maqity@gmail.com","sameAs":["https://www.tiktok.com/@maqity6"],
+ "address":{"@type":"PostalAddress","streetAddress":"78 Avenue des Champs-Élysées","postalCode":"75008","addressLocality":"Paris","addressCountry":"FR"}}
+</script>
+<style>
+  :root { --magenta:#d6157d; --orange:#f59f1b; --ink:#171717; --soft:#F7F2F5; --grey:#60646C; --border:#EBE2E7; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color:var(--ink); background:#fff; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 32px; }
+  /* logo as drawn in maqity-web/components/logo.tsx: square with sharp corners, straight two-tone underline */
+  .logo { display:inline-flex; flex-direction:column; gap:4px; text-decoration:none; color:var(--ink); }
+  .logo-row { display:flex; align-items:center; gap:7px; }
+  .logo-square { width:20px; height:20px; background:var(--ink); }
+  .logo-word { font-weight:800; font-size:26px; letter-spacing:-.8px; line-height:1; }
+  .logo-line { display:flex; height:4px; }
+  .logo-line span { flex:1; } .logo-line span:first-child { background:var(--magenta); } .logo-line span:last-child { background:var(--orange); }
+  .top { padding:18px 0; }
+  /* vitrine v3 (19/12): products drift down slowly, tilted, blurred, never sharp enough to read */
+  .vitrine { position:relative; background:#0b0b0c; height:320px; overflow:hidden; isolation:isolate; }
+  .aura { position:absolute; border-radius:50%; z-index:0; }
+  .aura.a1 { width:520px; height:320px; background: radial-gradient(closest-side, rgba(214,21,125,.38), rgba(214,21,125,0)); left:-80px; top:-60px; animation: wander1 26s ease-in-out infinite alternate; }
+  .aura.a2 { width:460px; height:300px; background: radial-gradient(closest-side, rgba(245,159,27,.28), rgba(245,159,27,0)); right:-60px; bottom:-120px; animation: wander2 32s ease-in-out infinite alternate; }
+  @keyframes wander1 { to { transform: translate(55vw, 60px) scale(1.2); } }
+  @keyframes wander2 { to { transform: translate(-50vw, -70px) scale(.9); } }
+  .drop { position:absolute; top:0; z-index:1; will-change:transform; animation: fall linear infinite; }
+  .drop img { display:block; width:100%; height:auto; animation: sway ease-in-out infinite alternate; }
+  .drop.far  img { filter: blur(6px) saturate(.6); opacity:.16; }
+  .drop.mid  img { filter: blur(4.5px) saturate(.7); opacity:.24; }
+  .drop.near img { filter: blur(3px) saturate(.8); opacity:.32; }
+  @keyframes fall { from { transform: translateY(-260px) rotate(var(--r0)); } to { transform: translateY(380px) rotate(var(--r1)); } }
+  @keyframes sway { from { transform: translateX(-18px) rotate(-6deg); } to { transform: translateX(18px) rotate(6deg); } }
+  .vitrine::after { content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+    background: linear-gradient(180deg, rgba(11,11,12,.85) 0%, rgba(11,11,12,0) 22%, rgba(11,11,12,0) 78%, rgba(11,11,12,.9) 100%); }
+  .vitrine .rule { position:absolute; left:0; right:0; bottom:0; height:3px; z-index:3;
+    background: linear-gradient(90deg, var(--magenta) 50%, var(--orange) 50%); }
+  @media (prefers-reduced-motion: reduce) { .drop, .drop img, .aura { animation:none; } }
+  @media (max-width:600px) { .vitrine { height:230px; } }
+
+  /* hero: text on the left, the most viewed post on the right */
+  .hero > *, .duo-row > * { min-width:0; }
+  .hero { display:grid; grid-template-columns: 1.05fr 1fr; gap:56px; align-items:center; padding:64px 0 56px; }
+  .hero h1 { font-size:clamp(30px, 4.1vw, 50px); white-space:nowrap; font-weight:800; letter-spacing:-1.5px; line-height:1.05; margin:0 0 18px; }
+  .hero h1 em { font-style:normal; color:var(--magenta); }
+  .lead { font-size:19px; line-height:1.5; color:var(--grey); max-width:480px; }
+  .soon { margin-top:28px; display:flex; flex-direction:column; align-items:flex-start; gap:14px; }
+  .soon b { font-size:16px; }
+  .btn { display:inline-block; background:var(--ink); color:#fff; text-decoration:none; font-weight:700;
+         padding:13px 22px; border-radius:999px; font-size:16px; }
+  .btn:hover { background:var(--magenta); }
+  .duo { background:var(--soft); border:1px solid var(--border); border-radius:24px; padding:26px 26px 22px; }
+  .duo-tag { font-size:12px; font-weight:800; letter-spacing:1.4px; color:var(--grey); text-transform:uppercase; }
+  .duo-row { display:grid; grid-template-columns: 1fr auto 1fr; align-items:end; gap:10px; margin-top:16px; }
+  .prod { display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; }
+  .prod .pic { height:230px; display:flex; align-items:flex-end; }
+  .prod img { max-height:230px; max-width:120px; filter: drop-shadow(0 14px 16px rgba(23,23,23,.18)); }
+  .prod .brand { font-size:13px; font-weight:800; }
+  .prod .name { font-size:14px; color:var(--grey); line-height:1.3; }
+  .prod .price { font-size:28px; font-weight:800; letter-spacing:-.5px; }
+  .prod.cheap .price { color:var(--magenta); }
+  .vs { font-size:15px; font-weight:800; color:var(--grey); align-self:center; padding-bottom:70px; }
+  .verdict { margin-top:18px; display:flex; align-items:center; justify-content:center; gap:8px; font-weight:800; font-size:15px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:#1a9e5c; }
+  .slides { position:relative; height:400px; margin-top:6px; }
+  .slide { position:absolute; inset:0; opacity:0; transform: translateX(24px); transition: opacity .7s ease, transform .7s ease; }
+  .slide.on { opacity:1; transform:none; }
+  .prod .name { min-height:36px; }
+  .dots { display:flex; gap:7px; justify-content:center; margin-top:12px; }
+  .dots span { width:7px; height:7px; border-radius:50%; background:var(--border); transition: background .4s, width .4s; }
+  .dots span.on { background:var(--ink); width:20px; border-radius:4px; }
+  /* the three things the app does, written inside the black banner */
+  .vitrine .feats { position:relative; z-index:4; isolation:isolate; height:100%; display:grid; grid-template-columns: repeat(3, 1fr);
+    gap:28px; align-content:center; align-items:start; padding-top:8px; }
+  .feat { position:relative; padding:4px 0; }
+  .feat::before { content:""; position:absolute; left:-30px; top:-26px; width:300px; height:130px; z-index:-1;
+    background: radial-gradient(closest-side, rgba(255,255,255,.13), rgba(255,255,255,0)); }
+  .feat b { display:block; color:#fff; font-weight:900; font-size:clamp(20px, 2.1vw, 27px); letter-spacing:-.5px; line-height:1.15; margin-bottom:8px;
+    text-shadow: 0 0 18px rgba(255,255,255,.35), 0 0 2px rgba(255,255,255,.25); }
+  .feat span { color:rgba(255,255,255,.85); font-weight:600; font-size:16px; line-height:1.45; text-shadow: 0 0 14px rgba(255,255,255,.25); }
+  @media (max-width:820px) { .vitrine { height:auto; } .vitrine .feats { grid-template-columns:1fr; gap:22px; padding-top:36px; padding-bottom:40px; } }
+  footer { border-top:1px solid var(--border); padding:28px 0; font-size:13px; color:var(--grey); }
+  .foot { display:flex; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+  .foot p, .foot address { max-width:520px; line-height:1.5; font-style:normal; }
+  .foot nav { display:flex; flex-direction:column; gap:8px; text-align:right; }
+  footer a { color:var(--ink); font-weight:700; text-decoration:none; }
+  footer a:hover { color:var(--magenta); }
+  @media (max-width:820px) {
+    .hero h1 { white-space:normal; }
+    .hero { grid-template-columns:1fr; gap:36px; padding-top:44px; }
+    .foot nav { text-align:left; }
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="Maqity"><div class="logo-row"><div class="logo-square"></div><div class="logo-word">Maqity</div></div><div class="logo-line"><span></span><span></span></div></a></div></header>
+<div class="vitrine" aria-hidden="true" id="vitrine">
+  <div class="aura a1"></div><div class="aura a2"></div>
+  <div class="rule"></div>
+  <div class="wrap feats">
+    <div class="feat"><b>Search a product</b><span>See the products with a close formula.</span></div>
+    <div class="feat"><b>Scan any product in the shop</b><span>Point at a barcode.</span></div>
+    <div class="feat"><b>Compare two products</b><span>See if they are built the same way.</span></div>
+  </div>
+</div>
+<script>
+  // products from the posts, falling slowly at three depths; a fixed seed keeps the same layout on every visit
+  const ids = ["mkc104ae09d2a77dfe","mk72ad2794face545d","mk9abf83d55b98a0a8","mk3f4d10329d2ca379",
+    "mk11176f5d93cd5388","mk8bfd506e1e7b2a0b","sk36812","mk58c2c08226f7032c","mkee8cf29e6c9aabbb",
+    "mk1d9966be807bc276","mk3600afec830ba2b1","mk10254ae25db0b8c2","mk1bbfc632fc596556","mk2fe1624acba34286",
+    "mke9e92eadfac3fc25","mk263dbf1ea78a26b6","mke0577073b925f376","mk8badf7ea3e7057f0","mk0d04af672381111c",
+    "mkc29a55f3255c1522","mk453577afe58ef841"];
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const v = document.getElementById("vitrine");
+  const depths = [["far", 55, 80, 34, 46], ["mid", 85, 115, 24, 32], ["near", 120, 160, 17, 23]];
+  ids.forEach((id, i) => {
+    const [cls, wMin, wMax, tMin, tMax] = depths[i % 3];
+    const d = document.createElement("div"); d.className = "drop " + cls;
+    const w = wMin + rnd() * (wMax - wMin), t = tMin + rnd() * (tMax - tMin), r0 = -35 + rnd() * 70;
+    d.style.width = w + "px";
+    d.style.left = (100 * ((i * 0.618) % 1)) + "%";
+    d.style.setProperty("--r0", r0 + "deg");
+    d.style.setProperty("--r1", (r0 + (rnd() < .5 ? -1 : 1) * (40 + rnd() * 50)) + "deg");
+    d.style.animationDuration = t + "s";
+    d.style.animationDelay = (-rnd() * t) + "s";
+    d.innerHTML = `<img src="img/${id}.webp" alt="" style="animation-duration:${4 + rnd() * 4}s">`;
+    v.appendChild(d);
+  });
+</script>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Search is free.<br><em>Every match is free.</em></h1>
+      <p class="lead">Maqity compares the ingredient lists that brands publish and the prices that shops display.</p>
+      <div class="soon">
+        <b>Coming soon on the App Store and Google Play.</b>
+        <a class="btn" href="https://www.tiktok.com/@maqity6" rel="noopener">Follow @maqity6 on TikTok</a>
+      </div>
+    </div>
+
+    <div class="duo">
+      <div class="duo-tag">From our TikTok</div>
+      <div class="slides">
+        <div class="slide on"><div class="duo-row"><div class="prod"><div class="pic"><img src="img/mkc104ae09d2a77dfe.webp" alt="Charlotte Tilbury The Feline Flick"></div><div class="brand">Charlotte Tilbury</div><div class="name">The Feline Flick</div><div class="price">$32</div></div><div class="vs">VS</div><div class="prod cheap"><div class="pic"><img src="img/mk72ad2794face545d.webp" alt="essence 24Ever Ink Liner"></div><div class="brand">essence</div><div class="name">24Ever Ink Liner</div><div class="price">$3.99</div></div></div></div>
+        <div class="slide"><div class="duo-row"><div class="prod"><div class="pic"><img src="img/mk11176f5d93cd5388.webp" alt="YSL Lash Clash Waterproof Mascara"></div><div class="brand">YSL</div><div class="name">Lash Clash Waterproof Mascara</div><div class="price">$32.51</div></div><div class="vs">VS</div><div class="prod cheap"><div class="pic"><img src="img/mk8bfd506e1e7b2a0b.webp" alt="Maybelline Lash Sensational Body Waterproof Mascara"></div><div class="brand">Maybelline</div><div class="name">Lash Sensational Body Waterproof Mascara</div><div class="price">$13.99</div></div></div></div>
+        <div class="slide"><div class="duo-row"><div class="prod"><div class="pic"><img src="img/mk263dbf1ea78a26b6.webp" alt="HOURGLASS Voyeur Eyeshadow Stick"></div><div class="brand">HOURGLASS</div><div class="name">Voyeur Eyeshadow Stick</div><div class="price">$42.12</div></div><div class="vs">VS</div><div class="prod cheap"><div class="pic"><img src="img/mke0577073b925f376.webp" alt="Milani Gilded Eyeshadow Sticks"></div><div class="brand">Milani</div><div class="name">Gilded Eyeshadow Sticks</div><div class="price">$11.99</div></div></div></div>
+        <div class="slide"><div class="duo-row"><div class="prod"><div class="pic"><img src="img/mk2fe1624acba34286.webp" alt="Milk Makeup KUSH High Roll Defining &amp; Volumizing Tubing Mascara"></div><div class="brand">Milk Makeup</div><div class="name">KUSH High Roll Defining &amp; Volumizing Tubing Mascara</div><div class="price">$29</div></div><div class="vs">VS</div><div class="prod cheap"><div class="pic"><img src="img/mke9e92eadfac3fc25.webp" alt="e.l.f. Lash XTNDR Mascara"></div><div class="brand">e.l.f.</div><div class="name">Lash XTNDR Mascara</div><div class="price">$8</div></div></div></div>
+      </div>
+      <div class="verdict"><span class="dot"></span>Strong dupe</div>
+      <div class="dots"><span class="on"></span><span class=""></span><span class=""></span><span class=""></span></div>
+    </div>
+    <script>
+      // the four pairs take turns on their own, no click needed
+      (() => {
+        const sl = document.querySelectorAll(".slide"), dt = document.querySelectorAll(".dots span");
+        let k = 0;
+        setInterval(() => {
+          sl[k].classList.remove("on"); dt[k].classList.remove("on");
+          k = (k + 1) % sl.length;
+          sl[k].classList.add("on"); dt[k].classList.add("on");
+        }, 3500);
+      })();
+    </script>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p>Independent from the brands. Maqity is not affiliated with, sponsored by or endorsed by any of the brands shown. All trademarks belong to their owners.</p>
+      <address>Maqity, 78 Avenue des Champs-Élysées, 75008 Paris, France</address>
+    </div>
+    <nav>
+      <a href="https://maqity-api-production.up.railway.app/terms">Terms of use</a>
+      <a href="https://maqity-api-production.up.railway.app/privacy">Privacy</a>
+      <a href="mailto:contact.maqity@gmail.com">contact.maqity@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
