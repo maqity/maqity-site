@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Maqity compares two products</title>
+<meta name="description" content="Maqity reads the ingredient lists that brands publish, side by side, and says if two products are built the same way.">
+<link rel="canonical" href="https://maqity.com/how-it-works/">
+<meta property="og:title" content="How Maqity compares two products">
+<meta property="og:description" content="Maqity reads the ingredient lists that brands publish, side by side, and says if two products are built the same way.">
+<meta property="og:url" content="https://maqity.com/how-it-works/">
+<meta property="og:type" content="article">
+<style>
+  :root { --magenta:#d6157d; --orange:#f59f1b; --ink:#171717; --soft:#F7F2F5; --grey:#60646C; --border:#EBE2E7; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color:var(--ink); background:#fff; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 32px; }
+  .logo { display:inline-flex; flex-direction:column; gap:4px; text-decoration:none; color:var(--ink); }
+  .logo-row { display:flex; align-items:center; gap:7px; }
+  .logo-square { width:20px; height:20px; background:var(--ink); }
+  .logo-word { font-weight:800; font-size:26px; letter-spacing:-.8px; line-height:1; }
+  .logo-line { display:flex; height:4px; }
+  .logo-line span { flex:1; } .logo-line span:first-child { background:var(--magenta); } .logo-line span:last-child { background:var(--orange); }
+  .top { padding:18px 0; border-bottom:1px solid var(--border); }
+
+  /* title on the left, answers on the right: same split as the home page */
+  .page { display:grid; grid-template-columns: 1fr 1fr; gap:64px; padding:64px 0 72px; align-items:start; }
+  .page > * { min-width:0; }
+  h1 { font-size:clamp(30px, 3.6vw, 44px); font-weight:800; letter-spacing:-1.3px; line-height:1.08; margin-bottom:26px; }
+  h1 em { font-style:normal; color:var(--magenta); }
+  .text p { font-size:19px; line-height:1.55; color:var(--grey); margin-bottom:18px; max-width:500px; }
+  .text p b { color:var(--ink); }
+  .bar { height:4px; width:72px; display:flex; margin-bottom:26px; }
+  .bar span { flex:1; } .bar span:first-child { background:var(--magenta); } .bar span:last-child { background:var(--orange); }
+
+  .answers { background:var(--soft); border:1px solid var(--border); border-radius:24px; padding:28px; }
+  .answers h2 { font-size:12px; font-weight:800; letter-spacing:1.4px; color:var(--grey); text-transform:uppercase; margin-bottom:18px; }
+  .ans { background:#fff; border:1px solid var(--border); border-radius:16px; padding:18px 20px; margin-bottom:12px; }
+  .ans:last-child { margin-bottom:0; }
+  .ans b { display:flex; align-items:center; gap:9px; font-size:18px; font-weight:800; margin-bottom:6px; }
+  .ans span { font-size:16px; line-height:1.45; color:var(--grey); }
+  .dot { width:11px; height:11px; border-radius:50%; flex:none; }
+
+  .notes { display:grid; grid-template-columns: 1fr 1fr; gap:24px; padding:0 0 72px; }
+  .note { border-top:3px solid var(--ink); padding-top:16px; }
+  .note b { display:block; font-size:18px; font-weight:800; margin-bottom:6px; }
+  .note span { font-size:16px; line-height:1.5; color:var(--grey); }
+
+  footer { border-top:1px solid var(--border); padding:28px 0; font-size:13px; color:var(--grey); }
+  .foot { display:flex; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+  .foot p, .foot address { max-width:520px; line-height:1.5; font-style:normal; }
+  .foot nav { display:flex; flex-direction:column; gap:8px; text-align:right; }
+  footer a { color:var(--ink); font-weight:700; text-decoration:none; }
+  footer a:hover { color:var(--magenta); }
+  @media (max-width:820px) {
+    .page { grid-template-columns:1fr; gap:36px; padding-top:44px; }
+    .notes { grid-template-columns:1fr; }
+    .foot nav { text-align:left; }
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="Maqity"><div class="logo-row"><div class="logo-square"></div><div class="logo-word">Maqity</div></div><div class="logo-line"><span></span><span></span></div></a></div></header>
+
+<main class="wrap">
+  <section class="page">
+    <div class="text">
+      <h1>How Maqity compares <em>two products</em></h1>
+      <div class="bar"><span></span><span></span></div>
+      <p>Every brand prints its ingredient list on the pack. The ingredients used most come first.</p>
+      <p>Maqity reads the two lists side by side. It looks at <b>what makes the product work</b>, <b>what gives its texture and finish</b>, and in what order they come.</p>
+    </div>
+
+    <div class="answers">
+      <h2>Then it gives one answer</h2>
+      <div class="ans"><b><span class="dot" style="background:#16a34a"></span>Strong dupe</b><span>The two products are built the same way.</span></div>
+      <div class="ans"><b><span class="dot" style="background:#f59f1b"></span>Close match</b><span>Close, with real differences. Maqity names them.</span></div>
+      <div class="ans"><b><span class="dot" style="background:#9ca3af"></span>Weak match</b><span>Some things in common, more differences.</span></div>
+      <div class="ans"><b><span class="dot" style="background:#EBE2E7"></span>No dupe yet</b><span>Nothing close enough.</span></div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div class="note"><b>Prices are the ones shops display.</b><span>No brand pays Maqity.</span></div>
+    <div class="note"><b>Maqity does not test on skin.</b><span>The same formula does not mean the same shade.</span></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p>Independent from the brands. Maqity is not affiliated with, sponsored by or endorsed by any of the brands shown. All trademarks belong to their owners.</p>
+      <address>Maqity, 78 Avenue des Champs-Élysées, 75008 Paris, France</address>
+    </div>
+    <nav>
+      <a href="https://maqity-api-production.up.railway.app/terms">Terms of use</a>
+      <a href="https://maqity-api-production.up.railway.app/privacy">Privacy</a>
+      <a href="mailto:contact.maqity@gmail.com">contact.maqity@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
