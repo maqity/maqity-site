@@ -18,8 +18,9 @@
           background:#171717; color:#fff; font-size:19px; font-weight:700; text-decoration:none; box-shadow:0 8px 22px rgba(23,23,23,.22); }
   .bar { width:120px; height:6px; margin:14px auto 0; background:linear-gradient(90deg,#d6157d 50%,#f59f1b 50%); border-radius:3px; }
   .next { font-size:15px; font-weight:600; color:#171717; }
-  .hint { display:none; font-size:14px; line-height:1.5; margin-top:26px; max-width:320px; }
-  .hint b { color:#171717; }
+  .hint { display:none; position:relative; font-size:15px; line-height:1.55; margin-top:26px; max-width:330px; padding:16px 18px;
+          border:2px solid #d6157d; border-radius:16px; color:#171717; background:#fff; }
+  .hint .arrow { position:absolute; top:-34px; right:6px; font-size:30px; font-weight:800; color:#d6157d; }
 </style>
 </head>
 <body>
@@ -29,13 +30,24 @@
   <div class="bar"></div>
   <a class="btn" href="https://apps.apple.com/app/id6853881424">Download on the App Store</a>
   <p class="next">Free. Android: coming next.</p>
-  <p class="hint" id="hint">If the button does not open the App Store:<br>tap <b>•••</b> at the top, then <b>Open in browser</b>,<br>or search <b>Maqity</b> in the App Store.</p>
+  <div class="hint" id="hint">
+    <div class="arrow">&#8599;</div>
+    <b>TikTok blocks the App Store here.</b><br>
+    Tap <b>&bull;&bull;&bull;</b> at the top right, then <b>Open in browser</b>.<br>
+    Or search <b>Maqity</b> in the App Store.
+  </div>
 <script>
-  // a normal browser goes straight to the App Store; a browser inside another app (TikTok, Instagram)
-  // often blocks that jump, so the page stays and the button does it on a tap
+  // a normal browser goes straight to the App Store; the browser inside TikTok or Instagram refuses that jump,
+  // even on a tap (seen on the owner's iPhone, 02/01/2027): the button tries the App Store's own address, and
+  // the way out (open in the real browser) is shown at once
+  var STORE = "https://apps.apple.com/app/id6853881424";
   var inApp = /musical_ly|Bytedance|TikTok|Instagram|FBAN|FBAV|Snapchat/i.test(navigator.userAgent);
-  if (inApp) document.getElementById("hint").style.display = "block";
-  else location.replace("https://apps.apple.com/app/id6853881424");
+  if (inApp) {
+    document.getElementById("hint").style.display = "block";
+    document.querySelector("a.btn").addEventListener("click", function (e) {
+      e.preventDefault(); location.href = "itms-apps://apps.apple.com/app/id6853881424";
+    });
+  } else location.replace(STORE);
 </script>
 </body>
 </html>
